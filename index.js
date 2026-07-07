@@ -108,6 +108,13 @@ function startWebConfig() {
             webApp.use((req, res, next) => {
                 res.header("Access-Control-Allow-Origin", "*");
                 res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+            
+                if (req.headers["accept-encoding"]) {
+                    req.headers["accept-encoding"] = req.headers["accept-encoding"]
+                        .replace(/zstd,?\s*/gi, "")
+                        .replace(/,\s*$/g, "");
+                }
+            
                 next();
             });
 
